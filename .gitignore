@@ -39,3 +39,9 @@ Thumbs.db
 # ==========================================
 archivo.pdf
 archivo.docx
+
+
+frontend/img
+img/
+
+.env

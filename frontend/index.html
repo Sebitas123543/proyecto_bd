@@ -1,89 +1,139 @@
 <!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Tienda — Inicio</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Tienda — Gestión de Productos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
 
-  <!-- Fuente moderna -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"; />
-  <link rel="preconnect" href="https://fonts.gstatic.com"; crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap";
-    rel="stylesheet" />
+  <body>
+    <header class="navbar">
+      <div class="contenedor nav-contenido">
+        <a href="index.html" class="logo">Mi<strong>Tienda</strong></a>
+        <nav class="nav-links">
+          <a href="index.html" class="activo">Inicio</a>
+          <a href="productos.html">Productos</a>
+          <a href="resenas.html">Reseñas</a>
+          <a href="contacto.html">Contacto</a>
+        </nav>
+      </div>
+    </header>
 
-  <link rel="stylesheet" href="styles.css" />
-</head>
-
-<body>
-  <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
-  <header class="navbar">
-    <div class="contenedor nav-contenido">
-      <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
-      <nav class="nav-links">
-        <a href="index.html">Inicio</a>
-        <a href="#productos">Productos</a>
-        <a href="contacto.html">Contacto</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ===== CONTENIDO PRINCIPAL ===== -->
-  <main class="contenedor" id="inicio">
-    <div class="encabezado-principal">
-      <h1>Sistema de Gestión de Productos</h1>
-      <p>Panel de control conectado a MySQL y Express</p>
-    </div>
-
-    <div class="panel-tienda">
-      <!-- SECCIÓN 1: Formulario de Registro -->
-      <section class="tarjeta" id="registro">
-        <h2 id="tituloFormulario">Registrar Producto</h2>
-
-        <form id="formularioProducto">
-          <!-- Campo oculto para almacenar el ID en caso de edición -->
-          <input type="hidden" id="productoId" value="" />
-
-          <div class="campo">
-            <label for="nombre">Nombre del producto:</label>
-            <input type="text" id="nombre" placeholder="Ej: Camiseta básica" required />
-          </div>
-
-          <div class="campo">
-            <label for="precio">Precio ($):</label>
-            <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required />
-          </div>
-
-          <div class="campo">
-            <label for="stock">Stock (cantidad):</label>
-            <input type="number" id="stock" placeholder="Ej: 10" required />
-          </div>
-
-          <div class="acciones-form">
-            <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar Producto</button>
-            <button type="button" id="btnCancelar" class="btn btn-cancelar" style="display: none;">Cancelar</button>
-          </div>
-        </form>
-      </section>
-
-      <!-- SECCIÓN 2: Lista de Productos -->
-      <section class="tarjeta" id="productos">
-        <h2>Lista de Productos</h2>
-        <div id="listaProductos" class="lista-productos">
-          <!-- Los productos se cargan desde app.js -->
+    <main class="contenedor">
+      <!-- ===== HERO PRINCIPAL ===== -->
+      <section class="hero">
+        <span class="hero-badge">Panel de Administración v1.0</span>
+        <h1>Gestiona tu negocio en <span>MiTienda</span> de forma simple</h1>
+        <p>
+          Controla tu inventario en tiempo real, modera las opiniones de tus
+          compradores y responde mensajes desde una interfaz rápida y ordenada.
+        </p>
+        <div class="hero-botones">
+          <a href="productos.html" class="btn btn-guardar">Administrar productos</a>
+          <a href="resenas.html" class="btn btn-cancelar">Ver reseñas</a>
         </div>
       </section>
-    </div>
-  </main>
 
-  <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
-  <footer class="footer">
-    <div class="contenedor footer-contenido">
-      <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
-    </div>
-  </footer>
+      <!-- ===== MÉTRICAS RÁPIDAS ===== -->
+      <section class="metricas-grid" aria-label="Resumen del sistema">
+        <div class="metrica-card">
+          <span class="metrica-numero" id="stat-productos">100%</span>
+          <span class="metrica-label">Control de inventario</span>
+        </div>
+        <div class="metrica-card">
+          <span class="metrica-numero">CRUD</span>
+          <span class="metrica-label">Operaciones en tiempo real</span>
+        </div>
+        <div class="metrica-card">
+          <span class="metrica-numero">MySQL</span>
+          <span class="metrica-label">Base de datos conectada</span>
+        </div>
+      </section>
 
-  <script src="app.js"></script>
-</body>
+      <!-- ===== MÓDULOS PRINCIPALES ===== -->
+      <section class="seccion-titulo">
+        <h2>Módulos del sistema</h2>
+        <p>Selecciona el área que deseas gestionar hoy</p>
+      </section>
 
+      <section class="inicio-tarjetas">
+        <article class="tarjeta tarjeta-modulo">
+          <div class="icono-modulo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          </div>
+          <h3>Gestión de productos</h3>
+          <p>
+            Registra nuevos artículos, actualiza precios, controla el stock
+            disponible y elimina productos descontinuados.
+          </p>
+          <a href="productos.html" class="enlace-inicio">Ir a productos →</a>
+        </article>
+
+        <article class="tarjeta tarjeta-modulo">
+          <div class="icono-modulo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <h3>Reseñas de clientes</h3>
+          <p>
+            Consulta las valoraciones y experiencias que los usuarios comparten
+            sobre la calidad de tu servicio.
+          </p>
+          <a href="resenas.html" class="enlace-inicio">Ir a reseñas →</a>
+        </article>
+
+        <article class="tarjeta tarjeta-modulo">
+          <div class="icono-modulo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <h3>Buzón de mensajes</h3>
+          <p>
+            Envía consultas de prueba y revisa todos los mensajes recibidos a
+            través del formulario de contacto.
+          </p>
+          <a href="contacto.html" class="enlace-inicio">Ir a contacto →</a>
+        </article>
+      </section>
+
+      <!-- ===== FLUJO DE TRABAJO ===== -->
+      <section class="tarjeta flujo-contenedor">
+        <h2>¿Cómo funciona la plataforma?</h2>
+        <div class="flujo-pasos">
+          <div class="paso">
+            <span class="paso-num">01</span>
+            <h4>Registra</h4>
+            <p>Ingresa los datos mediante formularios validados y limpios.</p>
+          </div>
+          <div class="paso">
+            <span class="paso-num">02</span>
+            <h4>Almacena</h4>
+            <p>La API en Node.js y Express guarda la información en MySQL.</p>
+          </div>
+          <div class="paso">
+            <span class="paso-num">03</span>
+            <h4>Administra</h4>
+            <p>Edita o elimina cualquier registro al instante sin recargar.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="contenedor footer-contenido">
+        <p>
+          &copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y
+          MySQL.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
 </html>
