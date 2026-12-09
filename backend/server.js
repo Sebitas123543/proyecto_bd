@@ -1,17 +1,14 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const conexion = require("./db"); // Importamos la conexión creada en db.js
-const Resena = require("./mongo"); // Importamos el modelo de reseña desde mongo.js
-const { subirImagenCloudinary } = require("./cloudinary"); // Importamos la función para subir imágenes a Cloudinary
+const conexion = require("./db");
+const Resena = require("./mongo");
+const { subirImagenCloudinary } = require("./cloudinary");
 
 const app = express();
 
-// Middlewares globales
-app.use(cors()); // Permitir peticiones desde el frontend
-app.use(express.json({ limit: "10mb" })); // Habilitar la lectura de datos en formato JSON en el cuerpo (req.body)
-
-
+app.use(cors());
+app.use(express.json({ limit: "10mb" }));
 
 conexion.query("SHOW COLUMNS FROM productos LIKE 'imagen_url'",
   (err, resultados) => {
@@ -27,12 +24,10 @@ conexion.query("SHOW COLUMNS FROM productos LIKE 'imagen_url'",
     }
   });
 
-// Ruta de prueba
 app.get("/", (req, res) => {
   res.send("Servidor funcionando correctamente");
 });
 
-// 1. Obtener todos los productos (READ)
 app.get("/productos", (req, res) => {
   const sql = "SELECT * FROM productos";
 
@@ -41,24 +36,19 @@ app.get("/productos", (req, res) => {
       console.error("Error al consultar:", error);
       return res.status(500).json({ mensaje: "Error al consultar los productos" });
     }
-    // Retornamos el array de productos como JSON al cliente
     res.json(resultados);
   });
 });
 
-// 2. Crear un nuevo producto (CREATE)
 app.post("/productos", async (req, res) => {
   try {
     const { nombre, precio, stock, imagenBase64, imagen_url } = req.body;
     let urlImagenFinal = imagen_url || null;
 
-
     if (imagenBase64) {
       urlImagenFinal = await subirImagenCloudinary(imagenBase64);
     }
 
-
-    // Consulta parametrizada con '?' para prevenir inyección SQL
     const sql = "INSERT INTO productos (nombre, precio, stock, imagen_url) VALUES (?, ?, ?, ?)";
     const valores = [nombre, precio, stock, urlImagenFinal];
 
@@ -71,17 +61,17 @@ app.post("/productos", async (req, res) => {
       res.status(201).json({
         mensaje: "Producto creado correctamente",
         id: resultado.insertId,
+        imagen_url: urlImagenFinal,
       });
     });
   } catch (error) {
     console.error("Error al subir imagen o crear producto:", error.message);
     res.status(500).json({
-      mensaje: error.message || "Error all subir la imagen a cloudinary",
+      mensaje: error.message || "Error al subir la imagen a Cloudinary",
     });
   }
 });
 
-// 3. Actualizar un producto existente (UPDATE)
 app.put("/productos/:id", async (req, res) => {
   try {
     const id = req.params.id;
@@ -100,13 +90,13 @@ app.put("/productos/:id", async (req, res) => {
         console.error("Error al actualizar:", error);
         return res.status(500).json({ mensaje: "Error al actualizar el producto" });
       }
-      res.json({ 
+      res.json({
         mensaje: "Producto actualizado correctamente",
         imagen_url: urlImagenFinal,
-       });
+      });
     });
-  }catch (error) {
-    console.error("errror al actualizar producto o imagen", error.message);
+  } catch (error) {
+    console.error("Error al actualizar producto o imagen:", error.message);
     res.status(500).json({
       mensaje: error.message || "Error al actualizar la imagen en Cloudinary"
     });
@@ -126,7 +116,6 @@ app.delete("/productos/:id", (req, res) => {
   });
 });
 
-
 app.post("/contactos", (req, res) => {
   const { nombre, asunto, correo, mensaje } = req.body;
 
@@ -142,7 +131,6 @@ app.post("/contactos", (req, res) => {
   });
 });
 
-
 app.get("/contactos", (req, res) => {
   const sql = "SELECT * FROM contactos ORDER BY fecha DESC";
 
@@ -154,7 +142,6 @@ app.get("/contactos", (req, res) => {
     res.json(resultados);
   });
 });
-
 
 app.delete("/contactos/:id", (req, res) => {
   const id = req.params.id;
@@ -169,26 +156,21 @@ app.delete("/contactos/:id", (req, res) => {
   });
 });
 
-
-app.get("/resenas", async (req,res) => {
+app.get("/resenas", async (req, res) => {
   try {
-    const resenas = await Resena.find().sort({ fecha: -1});
+    const resenas = await Resena.find().sort({ fecha: -1 });
     res.json(resenas);
   } catch (error) {
     console.error("Error al consultar reseñas:", error);
     res.status(500).json({ mensaje: "Error al consultar las reseñas" });
   }
-
 });
-
-
-
 
 app.post("/resenas", async (req, res) => {
   try {
     const { producto, cliente, calificacion, comentario, etiquetas, detalles } = req.body;
 
-    if(!producto || !cliente || !calificacion || !comentario){
+    if (!producto || !cliente || !calificacion || !comentario) {
       return res.status(400).json({ mensaje: "Producto, cliente, calificación y comentario son campos obligatorios" });
     }
     const nuevaResena = new Resena({
@@ -196,26 +178,24 @@ app.post("/resenas", async (req, res) => {
       cliente,
       calificacion: Number(calificacion),
       comentario,
-      etiquetas:{
-        pros:detalles?.pros || "",
-        contras:detalles?.contras || "",
+      etiquetas: Array.isArray(etiquetas) ? etiquetas : [],
+      detalles: {
+        pros: detalles?.pros || "",
+        contras: detalles?.contras || "",
       },
     });
     const resenaGuardada = await nuevaResena.save();
 
     res.status(201).json({
-      mensaje:"Reseña registrada correctamente",
+      mensaje: "Reseña registrada correctamente",
       id: resenaGuardada._id,
       documento: resenaGuardada,
     });
-  }catch (error) {
+  } catch (error) {
     console.error("Error al crear reseña:", error);
     res.status(500).json({ mensaje: "Error al crear la reseña" });
   }
 });
-
-
-// 10. Actualizar una reseña existente or su_id (UPDATE)
 
 app.put("/resenas/:id", async (req, res) => {
   try {
@@ -270,11 +250,9 @@ app.delete("/resenas/:id", async (req, res) => {
     res.status(500).json({ mensaje: "Error al eliminar la reseña" });
   }
 });
-   
-
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(3000, () => {
-  console.log(` Servidor ejecutándose en http://localhost:${PORT}`);
+app.listen(PORT, () => {
+  console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
 });

@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mi Tienda — Gestión de Productos</title>
 
-    <!-- Fuente moderna -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,7 +16,6 @@
   </head>
 
   <body>
-    <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
     <header class="navbar">
       <div class="contenedor nav-contenido">
         <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
@@ -29,7 +27,6 @@
         </nav>
       </div>
     </header>
-    <!-- Contenido Principal -->
     <main class="contenedor">
       <div class="encabezado-principal">
         <h1>Reseñas y Opiniones del Cliente</h1>
@@ -40,11 +37,9 @@
       </div>
 
       <div class="panel-tienda">
-        <!-- Seccion 1: Formulario CRUD de reseñas -->
         <section class="tarjeta" id="registroResena">
           <h2 id="tituloFormularioResena">Registrar Reseña</h2>
           <form id="formularioResena">
-            <!-- Campo oculto para almacenar el identificador en caso de edición -->
             <input type="hidden" id="resenaId" value="" />
 
             <div class="campo">
@@ -90,19 +85,19 @@
             </div>
 
             <div class="campo">
-              <label for="resenasPro">Aspectos Positivos (Pros): </label>
+              <label for="resenaPros">Aspectos Positivos (Pros): </label>
               <input
                 type="text"
-                id="resenasPros"
+                id="resenaPros"
                 placeholder="Ej: Excelente material y muy cómodo"
               />
             </div>
 
             <div class="campo">
-              <label for="resenasContras">Aspectos a mejorar</label>
+              <label for="resenaContras">Aspectos a mejorar</label>
               <input
                 type="text"
-                id="resenasContras"
+                id="resenaContras"
                 placeholder="Ej: El cable podría ser más largo"
               />
             </div>
@@ -114,8 +109,7 @@
                 rows="3"
                 placeholder="Escribe tu experiencia con el producto ..."
                 required
-              >
-              </textarea>
+              ></textarea>
             </div>
 
             <div class="acciones-form">
@@ -138,16 +132,12 @@
           </form>
         </section>
 
-        <!-- Sección 2: Lista de Reseñas -->
         <section class="tarjeta" id="seccionListaResenas">
           <h2>Opiniones Publicadas</h2>
-          <div id="listaResenas" class="lista-resenas">
-            <!-- Las reseñas se cargan dinámicamente desde app.js -->
-          </div>
+          <div id="listaResenas" class="lista-resenas"></div>
         </section>
       </div>
     </main>
-    <!-- PIE DE PÁGINA (FOOTER) -->
     <footer class="footer">
       <div class="contenedor footer-contenido">
         <p>&copy; 2026 Mitienda Tech - Opiniones y Calificación de Clientes</p>
